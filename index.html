@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InterviewPrep Pro - Complete Placement Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="login-page" class="page active">
+        <div class="login-container">
+            <div class="login-box">
+                <div class="login-header">
+                    <i class="fas fa-briefcase logo-icon-large"></i>
+                    <h1>InterviewPrep Pro</h1>
+                    <p>Your Ultimate Placement Platform</p>
+                </div>
+                <div class="user-type-selection">
+                    <button class="user-type-btn active" onclick="switchUserType('user')">
+                        <i class="fas fa-user"></i> User Login
+                    </button>
+                    <button class="user-type-btn" onclick="switchUserType('admin')">
+                        <i class="fas fa-user-shield"></i> Admin Login
+                    </button>
+                </div>
+                <form id="user-login-form" class="login-form" onsubmit="return handleUserLogin(event)">
+                    <h2>User Login</h2>
+                    <div class="form-group">
+                        <label><i class="fas fa-user"></i> Full Name</label>
+                        <input type="text" id="user-name" required placeholder="Enter your name">
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-envelope"></i> Email</label>
+                        <input type="email" id="user-email" required placeholder="Enter your email">
+                    </div>
+                    <button type="submit" class="login-submit-btn">Login <i class="fas fa-arrow-right"></i></button>
+                </form>
+                <form id="admin-login-form" class="login-form" style="display: none;" onsubmit="return handleAdminLogin(event)">
+                    <h2>Admin Login</h2>
+                    <div class="form-group">
+                        <label><i class="fas fa-user-shield"></i> Username</label>
+                        <input type="text" id="admin-username" required placeholder="admin">
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-lock"></i> Password</label>
+                        <input type="password" id="admin-password" required placeholder="admin123">
+                    </div>
+                    <div class="error-message" id="admin-error" style="display: none;">
+                        <i class="fas fa-exclamation-circle"></i> Invalid credentials!
+                    </div>
+                    <button type="submit" class="login-submit-btn">Login <i class="fas fa-arrow-right"></i></button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div id="admin-dashboard-page" class="page">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo"><i class="fas fa-user-shield"></i> Admin Panel</div>
+                <button class="change-role-btn" onclick="logout()">Logout</button>
+            </div>
+        </nav>
+        <div class="dashboard-container">
+            <h1 class="dashboard-title">Admin Dashboard</h1>
+            <div class="admin-stats-grid">
+                <div class="admin-stat-card">
+                    <i class="fas fa-users"></i>
+                    <div><h3 id="total-users">0</h3><p>Users</p></div>
+                </div>
+                <div class="admin-stat-card">
+                    <i class="fas fa-file-alt"></i>
+                    <div><h3 id="total-tests">0</h3><p>Tests</p></div>
+                </div>
+            </div>
+            <div class="admin-section">
+                <h2><i class="fas fa-users"></i> Users</h2>
+                <div id="users-table"></div>
+            </div>
+            <div class="admin-section">
+                <h2><i class="fas fa-chart-bar"></i> Recent Tests</h2>
+                <div id="results-table"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Landing Page -->
+    <div id="landing-page" class="page">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo"><i class="fas fa-briefcase"></i> InterviewPrep Pro</div>
+                <div class="nav-links" id="nav-links">
+                    <a href="#" onclick="smoothScroll('features-section')">Features</a>
+                    <a href="#" onclick="smoothScroll('role-selection')">Domains</a>
+                    <a href="#" onclick="smoothScroll('about-section')">About</a>
+                    <a href="#" onclick="smoothScroll('contact-section')">Contact</a>
+                    <a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                </div>
+                <button class="hamburger" onclick="toggleMenu()" id="hamburger"><i class="fas fa-bars"></i></button>
+            </div>
+        </nav>
+
+        <!-- Hero -->
+        <div class="hero-section">
+            <div class="hero-content">
+                <h1 class="hero-title">Crack Every Interview,<br>Land Your Dream Job</h1>
+                <p class="hero-subtitle">Master interviews, ace aptitude tests, and optimize your resume with our comprehensive preparation platform.</p>
+                <div class="hero-btns">
+                    <button class="cta-button" onclick="smoothScroll('role-selection')">Get Started <i class="fas fa-arrow-right"></i></button>
+                    <button class="cta-button secondary" onclick="smoothScroll('features-section')">See Features</button>
+                </div>
+            </div>
+            <div class="hero-stats">
+                <div class="hero-stat"><span>10+</span><p>Domains</p></div>
+                <div class="hero-stat"><span>550+</span><p>Questions</p></div>
+                <div class="hero-stat"><span>5</span><p>Levels</p></div>
+            </div>
+        </div>
+
+        <!-- Features -->
+        <div id="features-section" class="features-section">
+            <h2 class="section-title">What You Get</h2>
+            <div class="features-list">
+                <div class="feature-highlight">
+                    <i class="fas fa-layer-group"></i>
+                    <h3>5-Level Progression</h3>
+                    <p>Structured path from Fundamentals to Master. Unlock each level by clearing the previous one.</p>
+                </div>
+                <div class="feature-highlight">
+                    <i class="fas fa-clock"></i>
+                    <h3>Timed Mock Tests</h3>
+                    <p>Real interview pressure with 10-minute timed tests and instant score feedback.</p>
+                </div>
+                <div class="feature-highlight">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Progress Charts</h3>
+                    <p>Canvas-drawn line graphs to visualize your growth across all difficulty levels.</p>
+                </div>
+                <div class="feature-highlight">
+                    <i class="fas fa-lightbulb"></i>
+                    <h3>Practice Mode</h3>
+                    <p>Study all 50 questions per domain with answers visible — no timer, no pressure.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Domains -->
+        <div id="role-selection" class="role-selection-section">
+            <h2 class="section-title">Choose Your Domain</h2>
+            <div class="roles-grid">
+                <div class="role-card" onclick="selectRole('Web Development')">
+                    <i class="fas fa-laptop-code"></i><h3>Web Development</h3>
+                </div>
+                <div class="role-card" onclick="selectRole('App Development')">
+                    <i class="fas fa-mobile-alt"></i><h3>App Development</h3>
+                </div>
+                <div class="role-card" onclick="selectRole('Software Engineering')">
+                    <i class="fas fa-cogs"></i><h3>Software Engineering</h3>
+                </div>
+                <div class="role-card" onclick="selectRole('AI/ML')">
+                    <i class="fas fa-brain"></i><h3>AI / ML</h3>
+                </div>
+                <div class="role-card" onclick="selectRole('Data Science & Analytics')">
+                    <i class="fas fa-chart-bar"></i><h3>Data Science &amp; Analytics</h3>
+                </div>
+                <div class="role-card" onclick="selectRole('UI/UX Design')">
+                    <i class="fas fa-palette"></i><h3>UI/UX Design</h3>
+                </div>
+                <div class="role-card" onclick="selectRole('DevOps')">
+                    <i class="fas fa-server"></i><h3>DevOps</h3>
+                </div>
+                <div class="role-card" onclick="selectRole('Cybersecurity')">
+                    <i class="fas fa-shield-alt"></i><h3>Cybersecurity</h3>
+                </div>
+                <div class="role-card" onclick="selectRole('HR')">
+                    <i class="fas fa-users"></i><h3>Human Resources</h3>
+                </div>
+                <div class="role-card" onclick="selectRole('Product Management')">
+                    <i class="fas fa-box"></i><h3>Product Management</h3>
+                </div>
+            </div>
+        </div>
+
+        <!-- About -->
+        <div id="about-section" class="about-section">
+            <div class="about-inner">
+                <div class="about-text">
+                    <h2>About InterviewPrep Pro</h2>
+                    <p>InterviewPrep Pro is a student-built platform designed to make placement preparation accessible, structured, and effective. Whether you're targeting your first job or switching careers, our curated question banks and difficulty progression build real confidence.</p>
+                    <p style="margin-top:1rem; color:#94a3b8;">Built entirely on the frontend — no backend needed. Your progress saves locally so you can pick up right where you left off.</p>
+                </div>
+                <div class="about-cards">
+                    <div class="about-card"><i class="fas fa-graduation-cap"></i><p>Built for freshers &amp; students</p></div>
+                    <div class="about-card"><i class="fas fa-lock-open"></i><p>Completely free to use</p></div>
+                    <div class="about-card"><i class="fas fa-wifi"></i><p>Works fully offline</p></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact -->
+        <div id="contact-section" class="contact-section">
+            <h2 class="section-title">Get in Touch</h2>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3>Reach Us</h3>
+                    <p><i class="fas fa-envelope"></i> interviewpreppro@edu.in</p>
+                    <p><i class="fas fa-phone"></i> +91 70923 42234</p>
+                    <p style="margin-top:1rem; color:#94a3b8; font-size:0.95rem;">Have a question about your preparation or facing a tricky interview topic? We'll get back to you within 24 hours.</p>
+                </div>
+                <div class="contact-form-box">
+                    <h3>Send a Message</h3>
+                    <div class="form-group">
+                        <input type="text" id="contact-name" placeholder="Your name">
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="contact-email" placeholder="Your email">
+                    </div>
+                    <div class="form-group">
+                        <textarea id="contact-msg" rows="4" placeholder="Your question or message..."></textarea>
+                    </div>
+                    <button class="login-submit-btn" onclick="sendContactMsg()">Send Message <i class="fas fa-paper-plane"></i></button>
+                    <div id="contact-success" style="display:none; margin-top:1rem; color:#10b981; font-weight:600;"><i class="fas fa-check-circle"></i> Message received! We'll reply within 24 hours.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+            <div class="footer-inner">
+                <div class="footer-brand">
+                    <div class="footer-logo"><i class="fas fa-briefcase"></i> InterviewPrep Pro</div>
+                    <p>Your trusted companion for placement preparation. Practice smart, prepare better, land the job.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <a href="#" onclick="smoothScroll('features-section')">Features</a>
+                    <a href="#" onclick="smoothScroll('role-selection')">Domains</a>
+                    <a href="#" onclick="smoothScroll('about-section')">About</a>
+                    <a href="#" onclick="smoothScroll('contact-section')">Contact</a>
+                </div>
+                <div class="footer-contact">
+                    <h4>Contact</h4>
+                    <p><i class="fas fa-envelope"></i> interviewpreppro@edu.in</p>
+                    <p><i class="fas fa-phone"></i> +91 70923 42234</p>
+                    <p style="margin-top:0.75rem; font-size:0.85rem; color:#64748b;">Mon–Sat, 9am–6pm IST</p>
+                </div>
+                <div class="footer-feedback">
+                    <h4>Interview Doubt? Ask Here</h4>
+                    <p>Get immediate help — we'll respond to your query fast.</p>
+                    <textarea id="footer-feedback" rows="3" placeholder="Type your interview doubt or feedback..."></textarea>
+                    <button onclick="submitFeedback()">Submit <i class="fas fa-paper-plane"></i></button>
+                    <div id="feedback-success" style="display:none; color:#10b981; font-size:0.85rem; margin-top:0.5rem;"><i class="fas fa-check-circle"></i> Received! Reply to interviewpreppro@edu.in</div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 InterviewPrep Pro &mdash; Made with <i class="fas fa-heart" style="color:#ef4444;"></i> for students.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="dashboard-page" class="page">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo"><i class="fas fa-briefcase"></i> <span id="selected-role-display"></span></div>
+                <div>
+                    <button class="change-role-btn" onclick="goToLanding()">Change Domain</button>
+                    <button class="change-role-btn" onclick="logout()">Logout</button>
+                </div>
+            </div>
+        </nav>
+        <div class="dashboard-container">
+            <h1 class="dashboard-title">Your Learning Journey</h1>
+            <div class="progress-chart-section">
+                <h2><i class="fas fa-chart-line"></i> Your Progress</h2>
+                <canvas id="progressChart" width="800" height="300"></canvas>
+            </div>
+            <div class="difficulty-section">
+                <h2><i class="fas fa-layer-group"></i> Select Difficulty</h2>
+                <div class="difficulty-grid">
+                    <div class="difficulty-btn" data-level="Fundamentals" onclick="selectDifficulty('Fundamentals')">
+                        <i class="fas fa-play-circle"></i><span>Fundamentals</span>
+                    </div>
+                    <div class="difficulty-btn locked" data-level="Intermediate" onclick="selectDifficulty('Intermediate')">
+                        <i class="fas fa-lock"></i><span>Intermediate</span>
+                    </div>
+                    <div class="difficulty-btn locked" data-level="Advanced" onclick="selectDifficulty('Advanced')">
+                        <i class="fas fa-lock"></i><span>Advanced</span>
+                    </div>
+                    <div class="difficulty-btn locked" data-level="Expert" onclick="selectDifficulty('Expert')">
+                        <i class="fas fa-lock"></i><span>Expert</span>
+                    </div>
+                    <div class="difficulty-btn locked" data-level="Master" onclick="selectDifficulty('Master')">
+                        <i class="fas fa-lock"></i><span>Master</span>
+                    </div>
+                </div>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3><i class="fas fa-pencil-alt"></i> Mock Test</h3>
+                    <p>10 questions per difficulty level</p>
+                    <p class="stat-value" id="tests-taken">0 Tests Taken</p>
+                </div>
+                <div class="feature-card">
+                    <h3><i class="fas fa-lightbulb"></i> Practice</h3>
+                    <p>All questions with answers</p>
+                    <button class="feature-button" onclick="showPractice()">Practice Now</button>
+                </div>
+                <div class="feature-card">
+                    <h3><i class="fas fa-chart-bar"></i> Stats</h3>
+                    <p>Best: <span id="best-score">0%</span></p>
+                    <p>Avg: <span id="avg-score">0%</span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Test Page -->
+    <div id="test-page" class="page">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo"><i class="fas fa-pencil-alt"></i> Mock Test</div>
+                <div class="timer">Time: <span id="timer">10:00</span></div>
+            </div>
+        </nav>
+        <div class="test-container">
+            <div class="test-header">
+                <p>Question <span id="current-q">1</span> of 10 &nbsp;&mdash;&nbsp; <span id="difficulty-label"></span></p>
+                <div class="progress-bar"><div id="progress-fill"></div></div>
+            </div>
+            <div id="question-container"></div>
+            <div class="test-nav">
+                <button class="nav-btn" id="prev" onclick="prevQ()" disabled>← Prev</button>
+                <button class="nav-btn" id="next" onclick="nextQ()">Next →</button>
+                <button class="nav-btn" id="submit" onclick="submitTest()" style="display:none">Submit Test</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Results -->
+    <div id="results-page" class="page">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo"><i class="fas fa-trophy"></i> Results</div>
+            </div>
+        </nav>
+        <div class="results-container">
+            <div class="score-circle"><div id="score-value">0%</div></div>
+            <h2 id="results-title">Complete!</h2>
+            <p>You scored <span id="correct-count">0</span> out of 10</p>
+            <div id="answers-review"></div>
+            <div class="results-actions">
+                <button class="action-btn" onclick="goToDashboard()">← Dashboard</button>
+                <button class="action-btn" onclick="retakeTest()">Retake Test →</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Practice Page -->
+    <div id="practice-page" class="page">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo"><i class="fas fa-lightbulb"></i> Practice</div>
+                <button class="change-role-btn" onclick="goToDashboard()">Back</button>
+            </div>
+        </nav>
+        <div class="practice-container">
+            <h2>All Practice Questions</h2>
+            <div id="practice-questions"></div>
+        </div>
+    </div>
+
+    <!-- Unlock Modal -->
+    <div id="unlock-modal" class="unlock-modal">
+        <div class="modal-content">
+            <h2><i class="fas fa-lock"></i> Level Locked!</h2>
+            <p id="modal-message"></p>
+            <button class="modal-action-btn" onclick="closeModal()">Got it</button>
+        </div>
+    </div>
+
+    <script src="questions.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
