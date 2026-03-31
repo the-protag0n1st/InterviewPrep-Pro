@@ -1,4 +1,3 @@
-// Global vars
 var currentRole = "", currentDifficulty = "", currentUser = null, isAdmin = false;
 var testQuestions = [], currentQuestionIndex = 0, userAnswers = [], timerInterval, timeLeft = 600;
 var testHistory = JSON.parse(localStorage.getItem("testHistory") || "[]");
@@ -7,7 +6,10 @@ var progress = JSON.parse(localStorage.getItem("progress") || "{}");
 
 const ADMIN_USER = "admin", ADMIN_PASS = "admin123";
 const LEVELS = ["Fundamentals", "Intermediate", "Advanced", "Expert", "Master"];
-
+function escapeHTML(str) {
+    if (!str) return '';
+    return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
 // Auth
 function switchUserType(type) {
     document.getElementById("user-login-form").style.display = type === "user" ? "block" : "none";
@@ -263,11 +265,11 @@ function loadQuestion() {
     document.getElementById("current-q").textContent = currentQuestionIndex + 1;
     document.getElementById("progress-fill").style.width = ((currentQuestionIndex + 1) / 10 * 100) + "%";
 
-    var html = '<div class="question-text">' + (currentQuestionIndex + 1) + ". " + q.q + '</div><div class="options-container">';
-    q.opts.forEach(function(opt, i) {
-        var sel = userAnswers[currentQuestionIndex] === i ? "selected" : "";
-        html += '<div class="option ' + sel + '" onclick="selectAns(' + i + ')">' + String.fromCharCode(65 + i) + ". " + opt + "</div>";
-    });
+    var html = '<div class="question-text">' + (currentQuestionIndex + 1) + ". " + escapeHTML(q.q) + '</div><div class="options-container">';
+q.opts.forEach(function(opt, i) {
+    var sel = userAnswers[currentQuestionIndex] === i ? "selected" : "";
+    html += '<div class="option ' + sel + '" onclick="selectAns(' + i + ')">' + String.fromCharCode(65 + i) + ". " + escapeHTML(opt) + "</div>";
+});
     html += "</div>";
     document.getElementById("question-container").innerHTML = html;
 
@@ -339,7 +341,7 @@ function showPractice() {
     Object.keys(questionsDB[currentRole]).forEach(function(level) {
         html += '<h3 style="margin:1.5rem 0 0.75rem; color:#60a5fa;">' + level + '</h3>';
         questionsDB[currentRole][level].forEach(function(q, i) {
-            html += '<div class="practice-item"><b>Q' + (i+1) + ':</b> ' + q.q + '<br><span style="color:#10b981"><b>Answer:</b> ' + q.opts[q.ans] + '</span></div>';
+            html += '<div class="practice-item"><b>Q' + (i+1) + ':</b> ' + escapeHTML(q.q) + '<br><span style="color:#10b981"><b>Answer:</b> ' + escapeHTML(q.opts[q.ans]) + '</span></div>';
         });
     });
     document.getElementById("practice-questions").innerHTML = html;
